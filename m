@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796423793;
-	b=pKqmWXE9yk1pCI1LnVktbBxNzxo2fYkFn3QOf55EkBNx7YZahRrsQCqOtiSTRegaO90q
-	 nIJ/6tt3TfqMdnXzSfC0zmGiW+7V9M8votCRpb04IfbFR3M7y+FnTVkasfOYF/8yIVGV+
-	 9uMIWiu+p1XuoQZFtlGsBnxerqq2/fRcgJl1LyjihbxKRC0TplnqX+yEWoziD9Yj/SQSb
-	 NQaa20a1LfB4aw07OrtCTdEO+UomFNNR5N9lF8BscjNFruVCUP0I3qb4h9ypfLLOAoPsF
-	 nE9qnMJjjd3+b+TxF4t8utgCgV5jTPI+gNrda9VrZa0Xze4upPNpZkZdibyS/zOhXeg==
+	t=1796425475;
+	b=b81DE7JPf+IJmdOoWaIFhK3LI72qw3jdnaV4/6oiDFi9fjgu+X3CA3fxgFIIJOu2zWy0
+	 XylpRlbaBwDtdz9ZfugFkJEB84th6IO3wdQpzUJ4ViloLXU4GAHt7JFTrsTxvCdksZXCg
+	 U/Aidp15FLY/0kR8HisL+S7t5FR1gspqgFEZ3zdioJ9oagviMNCT+K60sOynIVz94Z0xl
+	 WEkPX3183QKQYY344T+nBK4TiP+VsImd3wQCeNKEuII8HydePwk2/5Hy6a+xBF56BnEhC
+	 WoljkZ4NPm4yIjDqyyFJHlhDMugkzf1E2KvK9n0AeTzsEN1E3nwAp5fE8mn5RMj58xA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425475;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=TWdrC5+HEt2dtfIUgBwc+/pdkx+Q6nmFuHN7xdqKEvw=;
-	b=MfuEfZQwE3bobth6m9rUWrO39bstQqTo8hxPXX4YPPUmqf8DcNifZuJEyCZTi6rrVlYy
-	 Sx3NGofby3+uILzome9HWWVYbA3deroXVwsdwif5jo2ggiL9EB9YMoEB7y+lIOLUa9uuI
-	 E04sMASkYnjkpmzMOWmtg4rbQonmR+66yT8W9luxXmpz9ouYDzqvo5fmHx4N8ji7L1DCx
-	 j6/HI3qtLVzaCLHN98AEJlzGo9VuSUyPCNGuqbmJ7NPXR9SdZYihm84QdZe4QxFYTjNbr
-	 vw/0CGYs/dUThDUklEb0i1uoQ4pq1SdH8cttBVOEfCb84IPranAmNwOGT5J1kYrFSlQ==
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Z3p0hnE9F3CNJb9vGnBixFXodN8NkTp5+JGSP05Sd1E=;
+	b=i0ILZkBt7Zgsq+E8w78qZoMU2awVVKJHYAGQrepj23LeD8KxySQ/cdleNamxOl1Db6Po
+	 i3Lg+O+ubX3ixbJsthHhN7CiHDSIEG5ZHb3aXlaBNGVt+wMUkrik2WjfxBjpJ0vZX0UAP
+	 G+oy5H11dK6QMAA5JHzt14a5EhP0tx2klyScSmr7PROTxAmW61E1FsDNBl3ksCEtihs9I
+	 0no3PXInqpHPoTmD8k9ik275y5PJdUpQB5LImI7QKnuRZO8SdKLv5+ZwjSs3+D6D0QO+2
+	 IvlZjnlQJVdwnQjaTRcysmdiTbqGO9UGuDDj5HMFBAYYNAMLVoKml6oVLVO7XRnHmnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NG19N+aM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bEtlljyM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77BC606A322
-	for <kernelci@lists.linux.dev>; Fri,  4 Dec 2026 22:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77BC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D5A606A322
+	for <kernelci@lists.linux.dev>; Fri,  4 Dec 2026 23:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D5A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NG19N+aM
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7d65662077cso802193137.3
-        for <kernelci@lists.linux.dev>; Fri, 04 Dec 2026 14:36:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796423792; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bEtlljyM
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7cc53938a8fso1091445137.2
+        for <kernelci@lists.linux.dev>; Fri, 04 Dec 2026 15:04:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796425474; cv=none;
         d=google.com; s=arc-20260327;
-        b=BOh6w3V/RbdY73VPah/wkMiR5EnZYBJx83ZXe6rLq/en1iRtWPlHd0lZHu3Oeru6Md
-         D1dKClQM1L72CqO5xZA5wJxJGrDwh3xnkfEnduU/agSGXn7xr4WNG/q3hQJolWMjP+kQ
-         3tesUm8laTiIaounJWmgKX80TcbO8OBrepbCTHGSSddnuBys5MzcmuvQPTJabKwmSlw4
-         GU3TqICe9RCgVpeJauqJ0d2BchZ0ZoDGhLS6O3UCT0nkgifGAX/c0ssDGeM4EYBDHHda
-         rGor342IU44fgMaMS8944da2gGsiZ6KXlH/Cs3GnH47uUsoqGk2x42Q6aWdzNsp5Pz2S
-         2bng==
+        b=TfR3jjJIgiMHaMD6zhOG2QQfJragG3WPONRdVgNE7JENUg6rT4KWUdh24ZUchElOu1
+         mDXTbaeIAydzz/SCAMEE3GSfI9tEk2F0VvUTaXO7HpdW7JJn+ZvciMd06O1fqpkXteI6
+         edUOWCQ11OUSFICPYHfSNIOAJraf4RlBUqe5R1WcZvVqP54dgZh6tM1SUIKPI71oHhpL
+         YJm2Ov7ogByPUj9O+LK5/d75BqlZ2R6Indr7904wXGc8Vrx82WeHD8SA/nsDSaQ7G8Nt
+         N/aM/FFvHbo+xfifJtHiKFACHhFKsGRx9fE96UB5OEegVcWxsf5op92f5FcM3N4Au6hf
+         ZWOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :dkim-signature;
-        bh=TWdrC5+HEt2dtfIUgBwc+/pdkx+Q6nmFuHN7xdqKEvw=;
-        fh=5bB3K3fVNOP1x7GQM8eBYfkAfvmpbV+hwPEU38R+B6s=;
-        b=QMSL+Bv1wPx+vv/DZXn0z4zzS1xTn6o72NA8IQKFCdV+fuLaONy5KQdYueiekxSQ1H
-         oqQvCH+WEGMBn1e0P1VgvMXdT2y2IDP+tLTTAA/CAxHrN7f+v+VMglT1garA36SnSDYi
-         wdUvEors5O9PI9hjmn4zearHYsxMt2gN8eil56YNzoYE5q8sAuMByaMVDsqoDwDD3YWM
-         /BulBzXjQ6Cbz59Yxv1UE/Ba4BeW8NZZqpaDh2uxUfuRRiylY8FzMKw7wGJG/XecmirG
-         lbev/Ugj/5XXHTTOy2BJv2vedRsO0CosZPQJH/sd13HHohVO567nE1dnweQEtjNvkFOe
-         U/IQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Z3p0hnE9F3CNJb9vGnBixFXodN8NkTp5+JGSP05Sd1E=;
+        fh=jv2PdvLeINpSMqoU9LqDesrSoyUomYM1ThoWPE+hhfc=;
+        b=gBWXxrhI/eG04DABOyHFs3yRLVWva5HCt+AuKriHFHD+urrd9P7kRwrFFmen92RrNs
+         +33tUghMYuFG/v/FLh8rRceNZj/Vv/8UU/wifYeVNyXW808ofyl+qT/hwySf0mmZ53t/
+         s5kCfR6G9WAQz3ku7kMFcAdeBTebxl70qanSixit1hm23m7086R7rwqtz86udLssh75t
+         JTquQRD9barjkhskqlOGu2JYudlkwLQN55bx1sUyzCJmOg3kYvSu3F6+DphkALw1Fbas
+         AQm4t6BdfSgrk1nh0OdXoTMeTZJx6ARETy4akqAS8bvT0QESgYNrC8fmzCGx6WTWxTtO
+         dkQg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796423792; x=1797028592; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TWdrC5+HEt2dtfIUgBwc+/pdkx+Q6nmFuHN7xdqKEvw=;
-        b=NG19N+aMjIdUz9it3NRneAzS8fbGug7XAr4RkMptYniPAXnmLRp4khkPz9BBohz5ED
-         +3oflHXBrWZN2QSzApPLLIoxyBd1qpOZbxX6oF5bhw+HHZwihZ8FzyMsHEsbyRyDKDsC
-         Y5FLtMHbDi3WjNbikcWCiEZWJOerD0KGeOZ1K4bjg9/kUoDJEDCtHYobV7HXvKojngoC
-         5xt0LYJT8g7gR2ghSZugX/fiY45XhzQYAvO5RCBzos38u20nHBGVnzYCPAXkg+hnxbEA
-         KiNRE1ULuOFEXBWW4h1CMDOQd+ssKhk+ujCoY5+HU3DETihkkvcHkgfAbES/qx/PGzA3
-         IcEA==
+        d=google.com; s=20260707; t=1796425474; x=1797030274; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z3p0hnE9F3CNJb9vGnBixFXodN8NkTp5+JGSP05Sd1E=;
+        b=bEtlljyMaXDd0ei8jFc4ZhXhjAGdVrQ1OV6HfOv7wD49kdARcxWg176ORzhRpgVyKg
+         KznuyWij3oMiEpRLI1tWy/a1r+gDbz1kxghozm1p9cLoevasAlxsXBtSKhnyNEQrocw8
+         PUYwPN0UyTOxpoYr9yrZhArPjXLPccXRvuADK8w04HgBBRXMYlIrUjD/lUyDyV1JTgoa
+         iblyyZizUOeKNoQN7HNA5omZBP7MwaSDSWSbb9APLJJPZx3zqW5f+VrP7W2B/JaM3Gqb
+         R0zKFaG6Bg82YAezhhIdbcq0zVMVnUk2QgMbZeza8gU4KDGiVpJ5Tk3Ry3ekA0rIq5lQ
+         djKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423792; x=1797028592;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TWdrC5+HEt2dtfIUgBwc+/pdkx+Q6nmFuHN7xdqKEvw=;
-        b=jpCBGUNzrxCQ/n5TsojlY2thm7OaYVEKCGuthLqH47ZC7mcutrdsweL9TBAExnFnSt
-         vs5ho/w8PjwsYmuU+RJey+kfEu8RBFPFyR+/uKkZ18/UFFNDSWM2AfvXjQKSzWvmUZez
-         7OAJ1+zLMcCQ3tdMxNIhFwju2VNTJJQOm0pj04s9hy4evLntX6VYEh1N6lbFDBm/NY9d
-         rNb5+v/HMFDsIFY9Rp1InQNuvsbDdvzDjbOX+AxquKIO/ruJCSDCDjmynMw0C7sS3L6z
-         9/8MMwyMm5Jwf/Rtq+yTra0BKQNFrFg9AcQNRU4ja7TmxreTitvfP29JYVqvoKrgE/gd
-         dbYA==
-X-Gm-Message-State: APuU4Z9EapYDdm50Td0QUzgIz+Vy8U9hwTuSL8P3JjQdjaf7q5bnoJ3c
-	S3x/a6iaFTC1r1fdqi79o0r08mFalR2/qbc9xy3zHD1Eg9OWzNaoxV3TWBJKY4rejG6jeNhHtsC
-	4c7QO3viUa8qvz4xQlt9uub2qnO8ZAPpEBzdw6JevBnT6mt1gn7JrUba4
-X-Gm-Gg: AZFdTZeo6EoQUOibtOHWLnKUDOVd4Bh/LZhxVccc8oUvLuiwbMJ53xOdc7WJUk77hOv
-	dMmmQ3ACRI8EcNm8G+WIM362anZQ2o3ecabF5rr9UIldXEYvlRJGOyI8H1myETzPgtL3FYDdgKE
-	22s9slH7sxloOeKMH2yUJTLqM+h+QD0ax6h0tyK6KTzpiGnfgU6cG6eQvwalcCOi8zrFyN1u2VX
-	r8B18ZvOZAsECVxzCN5vI1/bkMze7E9Q/tNX4t2M+cU9iFwWA2dfswyJC/Zno+m2frp7j/hhrxe
-	4lqLCS9AKu0Z6hERtCStOQb1hZiCjgmR7K1ygWGPa/miZtyXKAXtMQ04XnEN/T3rHsCu1uuR5jk
-	wlbcvzY7NO8wGAx76vZiurlJFT0Gp58xkaX2VPZuAVoYsD+PsfxT82i157D7AIwWzMZFY+Wk/ZI
-	i2MoOsoPcvHA014fmwsU2z+iKPbCLuWCuShjkERJRAExMfkran2/8OizB4xwP538ya1r5mIfKhz
-	W+NEP9DCIStuqlbPg==
-X-Received: by 2002:a05:6102:3f16:b0:7c1:62d2:e18a with SMTP id
- ada2fe7eead31-7daec7b4378mr3474047137.16.1796423791461; Fri, 04 Dec 2026
- 14:36:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796425474; x=1797030274;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z3p0hnE9F3CNJb9vGnBixFXodN8NkTp5+JGSP05Sd1E=;
+        b=FWYvwMJM+muycm7akyN1DuTU5HaR+r1HOlMUHY3u0dRBsnVkeOjDMJBMVC5nBw0G3u
+         HPzZEbBtJd+eW7wBCkFCijigX29Kttrg/pyCNEUGxO+MY8msk0P6ssBhZLE1GvGY2iUM
+         pR91oxTpKPFid/8UduOxGeC+CXevSqwH0rIGJgXe8W6NyuxNAsU6vb5j8O679bAz5Ndl
+         v72S+1gEOyOFXXir7FwG0Hbw9RrFd6VB+A9HEsC2hnJQTHBvNd0tJzbo7QKrsoXi8FBa
+         fzHdYfWqkOjygyBosh/XTdI8cLbJq8y3K1ALDwW6TuIctoF2PAoPtAD+DetiRizIKMYo
+         GTow==
+X-Gm-Message-State: APuU4Z+vb0a3wIILZdSH6nm+D6KBJSflI53do5BDBJ04DfQ+CwyrtF2G
+	ujVRGqLLG3OHgKIKallrAXRdrj2owG+L6PmaKbOdogvNuZ6I4HYxDEVkAAmlAkkh/IB8GSNDVg8
+	rqXh7i1S/4EQqKCoxf8FElFk7vfASwLWYGdDi8NfEBLLvU/3alNDw5HCH9qY=
+X-Gm-Gg: AZFdTZfTdvMeyhCFeuQBDhUzHroOVee2kpz2rMRLuJ4ba8nJuMmvfnQsTFwu6TT+TGG
+	v6DpMtvuuHZjfb7udFfx+oZvIIQ5uHEkRmks1vtFGl7vLTLT+qYBa8RzIRTYjekvkeJrlrWrmtu
+	t0Ppe7msdFdHHONCbMxFkAv1elIPlK9uheBuha+2eC3+MpvqYWqwU4C+BVNOgNzxF8tEe64GPOl
+	CCZ1tT5/Kwqz1M1thesnAs3Cp0HV6/9rW7QxGL/TGcjRixOsG97qrSZisXAZsW3UL3YrkT7zrKD
+	0Abb0j/zc/G6ahJ11DHg2pumCa74WzqeQ42FLc4/9hKV6LJDmC37F/5UaF/iALgNbJlTS1YTfoL
+	g6mLd2/bXAdE5LLjK1BXwF4mM47eMEhGg6sL4QMh+YGrkPDG+h3CNOpzH4I/Tipu8cchgapqrUq
+	MZK9kYgSGtoukZKfNScE/GJO3N1UQ2UsHAsxOl0/TCouFnNYCaPzHyOmEbN0U9sHssusWOQSqB7
+	Aptteb7ySnHtto1nQ==
+X-Received: by 2002:a05:6102:418d:b0:7d8:7198:9ff with SMTP id
+ ada2fe7eead31-7daec543605mr3447622137.5.1796425473500; Fri, 04 Dec 2026
+ 15:04:33 -0800 (PST)
 X-Mailing-List: kernelci@lists.linux.dev
 List-Id: <kernelci.lists.linux.dev>
 List-Post: <mailto:kernelci@lists.linux.dev>
@@ -106,20 +107,41 @@ Precedence: list
 MIME-Version: 1.0
 References: <CAHRSSEx3vyonQonF0cXOvnFS4=nZh_G4yRgpf1EsMNnXDrdTsQ@mail.gmail.com>
  <CAHRSSEx21B9g1nO8izBf1aNesfKLj5DcHgHLd7txtZQaysptaw@mail.gmail.com>
- <CAHRSSEzYxAYwX8N+eLWjtJRpSTKi+CoMYnEDR74V7_K9Dok2Yg@mail.gmail.com> <CAHRSSEyKxA_CqzjJJRz=0GCz+0XeFj55DgWjw9CacTqzze7wzw@mail.gmail.com>
-In-Reply-To: <CAHRSSEyKxA_CqzjJJRz=0GCz+0XeFj55DgWjw9CacTqzze7wzw@mail.gmail.com>
+ <CAHRSSEzYxAYwX8N+eLWjtJRpSTKi+CoMYnEDR74V7_K9Dok2Yg@mail.gmail.com>
+ <CAHRSSEyKxA_CqzjJJRz=0GCz+0XeFj55DgWjw9CacTqzze7wzw@mail.gmail.com>
+ <CAHRSSEw1sM5M8KoXAhgcQX8DHk2=WpncVStY0VLMXKQdBf6N9A@mail.gmail.com> <CA+73PDcdJmJ5HFsUBLXkN-pwcS7rRyi=9Bq1owFSUGsjogx5uA@mail.gmail.com>
+In-Reply-To: <CA+73PDcdJmJ5HFsUBLXkN-pwcS7rRyi=9Bq1owFSUGsjogx5uA@mail.gmail.com>
 From: Todd Kjos <tkjos@google.com>
-Date: Fri, 4 Dec 2026 14:36:18 -0800
-X-Gm-Features: Aa3M54q81P5IXUoYwGZ8A-fFKJjUyzzy8Jw9PuIixxm5i9H2IzFvmsr8KWrpvec
-Message-ID: <CAHRSSEw1sM5M8KoXAhgcQX8DHk2=WpncVStY0VLMXKQdBf6N9A@mail.gmail.com>
-Subject: please add android18-7.3
-To: kernelci@lists.linux.dev, Betty Zhou <bettyzhou@google.com>, 
-	Tiffany Yang <ynaffit@google.com>
+Date: Fri, 4 Dec 2026 15:04:21 -0800
+X-Gm-Features: Aa3M54qxQyFgk7MhtExZQlTBMG0TmxXedU2SGJ5gq2o5zPWpG07-nCkUtyffTEQ
+Message-ID: <CAHRSSExZ1QqhQqc2V9-XeFguCvMV1U0=dTdU7jLGwvBE=xZcxQ@mail.gmail.com>
+Subject: Re: please add android18-7.3
+To: Betty Zhou <bettyzhou@google.com>
+Cc: kernelci@lists.linux.dev, Tiffany Yang <ynaffit@google.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-[Trying again in plain text mode]
+Betty, This is unrelated to our internal testing. It is the
+kernelci.org testing. See dashboard at
+https://dashboard.kernelci.org/tree?ls=3D20&ts=3Dandroid
 
-Please add the new android18-7.3 branch to kernelci testing:
-
-repo: https://android.googlesource.com/kernel/common
-branch: android18-7.3
+On Fri, Dec 4, 2026 at 2:50=E2=80=AFPM Betty Zhou <bettyzhou@google.com> wr=
+ote:
+>
+> With kernel-pixel-android18-gs-pixel-7.3 on, we should be able to add tes=
+ts now.
+>
+> On Fri, Dec 4, 2026 at 2:36=E2=80=AFPM Todd Kjos <tkjos@google.com> wrote=
+:
+>>
+>> [Trying again in plain text mode]
+>>
+>> Please add the new android18-7.3 branch to kernelci testing:
+>>
+>> repo: https://android.googlesource.com/kernel/common
+>> branch: android18-7.3
+>
+>
+>
+> --
+> Betty
