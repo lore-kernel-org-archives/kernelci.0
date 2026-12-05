@@ -1,102 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796426897;
-	b=2CJXqCxbnq/sd7OaFZ3wvCZU/uAQRwmcQmDr3F0kKrkbxuYVUyO4/vgJe9rk5EYBXxfC
-	 JUBgr9rrEn6+wolFCyGEISQ503qpXNw9MMkCNi1xms/GbSMCAyWLU1rAEturH+H7AwF5j
-	 eWQvwAi6/lONJ8c2Ub/EbDJZaQ0SMoOg/1gxxUXh0Z5kazx+lfrb0CFBZb/Ah1z+su6hK
-	 ym2YJYf7hz7idP5Q1xcBLXV6YggNRHOu0p9dc0oi+vJN6+iPJQ+4Um+mwIu4jb/coi4Ca
-	 z97RxYkLsd+c61S001y61+dClmy/UG1W8XeM7fT/Qgj1sBJy9R66HZHuE1wbZjOQG7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426897;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796428931;
+	b=OqKrfL7/yUneI+NQGQ4uV4Aio5ePVSb3nkNgaH8WnMkK/DmXSsfdVfnwfhqoLrwqH4cZ
+	 4tshFQkPzBS4NVJ/KWkcQoy6fsYAHdDW64ss3wB/gxASRr70ivjX1ht7vd+yokvmXWiM6
+	 XbSK8Ug60iUm/pedwIstjJBfDgiTE9Y+TvFt9wKJvD/fJbTZTXqPeNrAASl6kaUCXVw44
+	 e6MEDl5Oy1xu/w+MNt8bnUb1XkJrWyQqdEMNE+1KxZXUax4FyLDyGG9TRiOALVz9g7GHb
+	 NynvI4j2y8tI2RNGqnjVhwhruvBCHQtD4nyTZ+IcYzPFqZBYL5BpeGMxfnTpvpqXY5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428931;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=H2T1qhe9jWoojKBhQKmrgb0iQ3LAaLQf3IfMMt1XoBc=;
-	b=wNpL3Blfw3ZV7V4s4+6hCSLbNLEHhlVzpzH0QE9bBpdHtpcAPK0S9NXD8/dgK9b6uSE9
-	 SN98gpcivvX3fvc9zpq7E1Ad3NH0lkPrNfCp6kuuv4RqZgdyJ+Y6nkOUuDFhawchePF5G
-	 mZDbUaAK7CyZzWQhQ4Qnb3gNrJtHMNlXTUZVVlSLbj5Mele4HUzyQlNCxZhTs4K3/WHWI
-	 anQwkWt9/0kzHuQ7lq5qhYR3EmhYnkE5brtJ0OfX6OHlsqK3WP4qx7qh1cIiYiDxsXn/F
-	 nz9dBKBRZUhJSZxauNT9HqSwYLPggGWfDMt0wK7wSsp9Z5T4Tbe1xtGycIhhqGHh9Mw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zggs5PQb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.53
-Received: from mail-vs1-f53.google.com (mail-vs1-f53.google.com [209.85.217.53])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Date:
+	 Message-ID;
+	bh=2+in2Ikf3HbImioDtc9I4pZNm/XLxPs5E0q17Rpz/8c=;
+	b=wxCuBawKcUkO41oF3dYydwsmZSlp1JdI6DPeR2oMqNxes7yqiuoVR5wJk6h+7WzBkpNJ
+	 60557bEy1lDeg9rajiZjRgMd/3vnawCg59IiyK+9hvYKIOBRNBAraWoNfvJ7iXC9VtDDj
+	 nnBRWko2n6+xsYvxbRmm1VSszqs5/22OsjxQx11Uoyi/fwO/6Ii4iV05PReB5vctzYXXl
+	 IQ2OR2jDGRLYKB6QHM0RWUi7aYlcpAL6sGBs8zZHPgmZXLf+mlartIASPFrgjm5X64Qw4
+	 HZmpQiNVZr1F+Yv9XpLzqfT0ETrTXi679832V0HREUCO4vEADLVuPpRwe3rByYESULw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=MUbSlmtr;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5110606A322
-	for <kernelci@lists.linux.dev>; Fri,  4 Dec 2026 23:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5110606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE88606A322
+	for <kernelci@lists.linux.dev>; Sat,  5 Dec 2026 00:02:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE88606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zggs5PQb
-Received: by mail-vs1-f53.google.com with SMTP id ada2fe7eead31-7d65662077cso820473137.3
-        for <kernelci@lists.linux.dev>; Fri, 04 Dec 2026 15:28:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796426895; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GLjMhFLLspREDjChuiwwktEyi1+wZNUDaK2za2vv3jJzIgKn81OVaAdKbQJok5xNcO
-         OxzvRDxO9p6sTcnqAAYee0m+IYa6VOxCByB7XQWINDJ8G4cBOPH3OseGr60nEnHHhg4/
-         VrkbUO7/fyni1jJ3wpqZ4+lY3mF0rgk0JO6cANGKxyO1F1/Z+MHQybEK+DojtxUuTprR
-         BEbJ5F/1m/lv2tgNwmp4iVv7Zp2L4CSDUEe7GMdaUr38n0JN5kq0DprfJGssztaNtCxR
-         JYcAmVi8tre3t5AAkxjR8rTp+mdhR9J6Jceq5er5qkOOdoB8TH7X0QCS8c1I7X+yKJRl
-         aheA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=H2T1qhe9jWoojKBhQKmrgb0iQ3LAaLQf3IfMMt1XoBc=;
-        fh=HJqyluEoBEIlQkKrNIZJiVO8FwyiOV7/VLaI5NA9TF4=;
-        b=e75wNWNwiJetbyFYGyjkqGvNh3AUAjg2CvA1GNq4PLneN91FxmeXsp55We8MdniR0A
-         bHQdORgDZhH+cD3aMw5qqd0AsWP9WXdfc/UKfEg1ROMBezVZ4xzhJFd069DwIiEHQvzX
-         XiNewKvMLQMKEs6FIVdTiio4EiV0mUpzffcvZOr8heFfQqUe4p62QT3/fFs0E+Z7c8I/
-         H1kmoSQq4JZ0XP4UHcf7OyZTB/xHWaYs11VhuQ2MvwXHAIAUUC0S6kc4rQRKfJUNKqEQ
-         Eq30gbvo6FBVEPehUO87zbwl0+jDCs7Js1o4GNPbVPRDquJ3LEVlUY6zUvtdAB4MXsl4
-         bCSA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=MUbSlmtr
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2881379c88.1
+        for <kernelci@lists.linux.dev>; Fri, 04 Dec 2026 16:02:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796426895; x=1797031695; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H2T1qhe9jWoojKBhQKmrgb0iQ3LAaLQf3IfMMt1XoBc=;
-        b=Zggs5PQbNHCvMk0GkqvtH54QlQ9PZ3uR2f1gtYwTHo3Ips/FQW/G2FRid9ULQJ1KqJ
-         45kOyy/fIpeZVsFhOhhgffkquW60tBlSbT8pb70PbK0YvRaJa/wd8uPqEhzyoPmCVYKi
-         9itncnrX9KMWjnMRDpgrkn5vzWz1vqJwRhr1I3ic5wOZj3jjNKLYz224sKChWC/KbShG
-         5AD2XRRSTmWJBmkQTkkj4uxsLIdUqu+lSrqJcwpGx2XkZ3c9mUj9ETEBp61uvMiflPex
-         PtyMVkfQxWCrQZ9sHQhIyApySvNc2TlEdvtUtWJ6d/IMR+TUpXjc51B3yEEaSa3kBn4I
-         eNLg==
+        d=kernelci.org; s=google; t=1796428930; x=1797033730; darn=lists.linux.dev;
+        h=message-id:date:cc:to:from:subject:content-transfer-encoding
+         :mime-version:content-type:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2+in2Ikf3HbImioDtc9I4pZNm/XLxPs5E0q17Rpz/8c=;
+        b=MUbSlmtrVZWWR0g0IUSgPIZ2Sz7PTH3EuVSSDRgTbQdEC+HkCu4aflrQRAKXE5BnU/
+         dzNAvd+x1plqe2lYUWRq/UGsAZOBQLV343PnWVP83qebio8bKWyViVZx+VZkptn0V+io
+         vbVJYA2tDVfwA6DnGMz3g6Tgj436FRk8naM4mERIy7Pqe7VVu/5GIjPIBO+cMb39CaF0
+         En4oKHXFyWCpeU5wYJgGrLE688aycLoeb25sXSbV/nrIBHNh45WrE9zzmco4vPTlbRkn
+         Tz/r2KbUbgNinry9ZmK/6JQd01tzFlmSgCZdw6vhymANwBd38UMn3JKcxB+es7ehhkGa
+         bMvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426895; x=1797031695;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H2T1qhe9jWoojKBhQKmrgb0iQ3LAaLQf3IfMMt1XoBc=;
-        b=pUQDS2WpAj7mx6YFRIdtQ/OSHDu1ke8SrHNke8ViMSKk5Mluf6FwobKgr3hsBG4Akb
-         nydSGqmlA8iavlQnKElkN4igo2oeSgmNA45su9wbr7ZbAWUoCUq8mJ2QWBC9OLttyP0N
-         j+0DmqEB6hq+C5TzwFAdvx0bIN06NzG5aHGInk87IcTjoe+qdZ1D1lGTgHeeUmm7L5+Z
-         cZc6pe45HKBaC1Krl+RoJpkfsIrYdjYLrfhlsbG2TpTb+NfMt7dvGLkniM9citlgO3SM
-         pl6Igk5YPlC4OXbL4BFQkUj4AvgCjqGN43x5sEAnRZAKZio3AOafjo8EgzBJ1vCbvxKO
-         gSHg==
-X-Forwarded-Encrypted: i=1; AL+hErEQIN1iJZ714Sb1zagaraZ2ZdSltoFzRTFHSPbQ5OXkeGE9KizHwxmmT+PP8wRjOAJOLhHIE6wxBA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8U6wSPXhN47JDHVxnKVgBTJbd8KYxGesSDqunyF4qldrSuBlFx
-	7ToLyVKmHhagGjCdkzuB4AVrZ5M+wdCqJBztldGeEWGlkqe27kSz6ZAZgQJeZ4TpQ7W9uyXvXkg
-	YdHxcs0shmXalx/KX0zQMiy843rxYsiZhv1u5BRiq
-X-Gm-Gg: AZFdTZdTwsVW4cYHGCle/MGnd1lTMD8sxp/P8uAt1DdLi3jTwRB1/ndHF72u0f+Ao89
-	2XycHRWZWhPH2Jyws4lcGXAZmW8pm7+JRCaml/Mg/zNd3iLHAn3l3tro2Rn/i7S33O4MsliRJ4o
-	WaRyACsE4diVWvHq6gy6KgoVbkpzipNi/+cHnN+z5fO+oKiOLwl77HynMfDg8HiWilQbuaYS4Cd
-	0cjXuy8ApNO7QnY3EqnctFxxqzgyIzG+q54lTkqj5TpEZTqEG+g4G/Be5RwlN1pIhB4VY7Sn2+c
-	fdB81k2zDNMRWVECE8xcEWJN+sx1Lfqrn1wiEN+Vp9vQiiGIemVxojC58xusYhx99YLOyhuAaRF
-	1dI1IXc7zOePoT0KKSCb5jGLQ3H7YcPk72yMnLkfq7ggjISvAZdUkFNfpFSdGbtHipg9IvI07IO
-	82/8ooxmk4U6yMTtEfF1RElMjb6sdjdkjBe6tuu4Co+LmYcrAvkU2irVRhOX7NKTxJwIlNB62WT
-	CUAUoZ/rrkFc8s9IA==
-X-Received: by 2002:a05:6102:2912:b0:7a8:15b9:dd34 with SMTP id
- ada2fe7eead31-7daec545beamr3428826137.2.1796426895038; Fri, 04 Dec 2026
- 15:28:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796428930; x=1797033730;
+        h=message-id:date:cc:to:from:subject:content-transfer-encoding
+         :mime-version:content-type:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2+in2Ikf3HbImioDtc9I4pZNm/XLxPs5E0q17Rpz/8c=;
+        b=CQCiFX94YV64/6Ajx/8tEVN1D+/Q6vGGm5asPif8TmPUzJxNWw+w5RZ0WWUydPa5VY
+         WaVcg1frBYXOin5BIUa2gvxnTcSAWAXC2o4e3vUwdBz2cmXj8bMM2+CHPtmjOpQzidzA
+         WAdDUZVbigwaoa7NsHirb+VwzmMX1vo5l55DgWwZtOKGknm+1mdPqUAXb7/uIrGBnJd9
+         kX/0GLLgA6fBCkdIPxVK4zVoB8VzWSLzSOYHVrz6/NCl1KSGnWlWdPG0ecDkJvYkE116
+         E214UTj4KkpFPXCgQvuZzj2Tu4TaJUISGfl0E97DvroX2bJja2SfUQGOQFPrYIeNNm3y
+         1yBg==
+X-Gm-Message-State: AB4q+uFp9g9X9SpBf+0hcbsay6yPsafkti1mO27d//toiHscAtEJJKc3
+	WFinYtrRpSkKP1y/tnu3NNyp5/xzVbwRORx+tdsP1G1Rw5zDylx10d3y3XKdGxVzGxRSuvDyK9H
+	ChlEJ
+X-Gm-Gg: AZFdTZfmzjB+2Fla9vc/7miKNnEz/NsimHvzfbm8EnBONEmBRuDsbwkTN+YBUBI2wmZ
+	L95A4YQhZMoCdwdY6caLu/yC1HJ6TKDICDWF3TcxvQsntzZ2eU/TIEKdGRzUMHG5Lwmn/ZfiVwl
+	ysynmTkrr1p/PNnavmBf3wSMAQLSqx7KPclcvSw93cXldhlFA+bt7B+1Gx7/8xPgengh8QG99lC
+	X6M8q0CdnD/RSPD3IUVwSrnUdhxGAZAw1zKX+SFAGMYXNr69Ib0NvH1CRzLTHWs9QIxt7V1FUxS
+	UJu1Pt+aXJAZQELj++81z2YekDD/tAp7twimkXSDyNeNofqSbsfqGnYpnoH/EcTKWWEChL5Ky+1
+	b98OX+VwFxBwExLxowj6tLBhqrVqr+SgKjsStF3GZmVq6/BvJCuQ0cmL7kBcaMKHRDqd2Rbrmtk
+	0GkT24wTowfHKKw/uVTrxvhGElkXtDrWp5Br5t2a8Eg5zD02TpNQLJRAGxllbMmojmEHgdXl8LD
+	YJQTeklnSfSL/PiUNCI3IErBwcKx0zx6B2Va9VqbA/Iu7v23xGqO74nGYlf+ttl8hZgIy1mm8so
+	z2z+0INAfWyxLkWUODOVKw==
+X-Received: by 2002:a05:693c:8108:b0:386:a1ae:6762 with SMTP id 5a478bee46e88-38752204559mr3085834eec.36.1796428929571;
+        Fri, 04 Dec 2026 16:02:09 -0800 (PST)
+Received: from 52d83ede7c60 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm11887696eec.12.2026.12.04.16.02.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 16:02:08 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: kernelci@lists.linux.dev
 List-Id: <kernelci.lists.linux.dev>
 List-Post: <mailto:kernelci@lists.linux.dev>
@@ -106,72 +88,86 @@ List-Unsubscribe: <mailto:kernelci+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernelci+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAHRSSEx3vyonQonF0cXOvnFS4=nZh_G4yRgpf1EsMNnXDrdTsQ@mail.gmail.com>
- <CAHRSSEx21B9g1nO8izBf1aNesfKLj5DcHgHLd7txtZQaysptaw@mail.gmail.com>
- <CAHRSSEzYxAYwX8N+eLWjtJRpSTKi+CoMYnEDR74V7_K9Dok2Yg@mail.gmail.com>
- <CAHRSSEyKxA_CqzjJJRz=0GCz+0XeFj55DgWjw9CacTqzze7wzw@mail.gmail.com>
- <CAHRSSEw1sM5M8KoXAhgcQX8DHk2=WpncVStY0VLMXKQdBf6N9A@mail.gmail.com>
- <CA+73PDcdJmJ5HFsUBLXkN-pwcS7rRyi=9Bq1owFSUGsjogx5uA@mail.gmail.com>
- <CAHRSSExZ1QqhQqc2V9-XeFguCvMV1U0=dTdU7jLGwvBE=xZcxQ@mail.gmail.com> <CAL0q8a5b9Ga83b-i7=Ojt8+ZsbT6EWozymC3ZO1TjLxDVKDOcQ@mail.gmail.com>
-In-Reply-To: <CAL0q8a5b9Ga83b-i7=Ojt8+ZsbT6EWozymC3ZO1TjLxDVKDOcQ@mail.gmail.com>
-From: Todd Kjos <tkjos@google.com>
-Date: Fri, 4 Dec 2026 15:28:02 -0800
-X-Gm-Features: Aa3M54p9o28EZW63t54VSt9AK6W2BNHs9sSWdROFnN2aChxnynnZHp5-t-Vfu-U
-Message-ID: <CAHRSSEzo--u6HennPa-woTWFYBuBSd0bVrDmakj98xn9kQE-NA@mail.gmail.com>
-Subject: Re: please add android18-7.3
-To: Ben Copeland <ben.copeland@linaro.org>
-Cc: Betty Zhou <bettyzhou@google.com>, kernelci@lists.linux.dev, 
-	Tiffany Yang <ynaffit@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: KernelCI Metrics Report - 2026-12-05 00:00 UTC
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci@lists.linux.dev
+Cc: kernelci-results@groups.io
+Date: Sat, 05 Dec 2026 00:02:08 -0000
+Message-ID: <179642892856.608877.16519521115808136037@52d83ede7c60>
 
-Thanks Ben!
+KernelCI Metrics Summary
+========================
+Period: 2026-11-28 00:00 UTC to 2026-12-04 23:59 UTC
 
-On Fri, Dec 4, 2026 at 3:25=E2=80=AFPM Ben Copeland <ben.copeland@linaro.or=
-g> wrote:
->
-> Hello Todd,
->
-> Hope all is well :).
->
-> No problem. I have put up a PR:
-> https://github.com/kernelci/kernelci-pipeline/pull/1713
->
-> Will let it run in staging first; then Denys or I will push it through
-> to production.
->
-> I also noticed we don't have android16-6.12-lts, android17-6.18-lts or
-> android11-5.4-lts, and we still build android11-5.4 and android12-5.4.
-> Do you want any of these added/cleaned up?
->
-> Regards
->
-> Ben
->
-> On Fri, 4 Dec 2026 at 23:04, Todd Kjos <tkjos@google.com> wrote:
-> >
-> > Betty, This is unrelated to our internal testing. It is the
-> > kernelci.org testing. See dashboard at
-> > https://dashboard.kernelci.org/tree?ls=3D20&ts=3Dandroid
-> >
-> > On Fri, Dec 4, 2026 at 2:50=E2=80=AFPM Betty Zhou <bettyzhou@google.com=
-> wrote:
-> > >
-> > > With kernel-pixel-android18-gs-pixel-7.3 on, we should be able to add=
- tests now.
-> > >
-> > > On Fri, Dec 4, 2026 at 2:36=E2=80=AFPM Todd Kjos <tkjos@google.com> w=
-rote:
-> > >>
-> > >> [Trying again in plain text mode]
-> > >>
-> > >> Please add the new android18-7.3 branch to kernelci testing:
-> > >>
-> > >> repo: https://android.googlesource.com/kernel/common
-> > >> branch: android18-7.3
-> > >
-> > >
-> > >
-> > > --
-> > > Betty
-> >
+  Trees monitored, Checkouts, Builds, and Tests are project-wide.
+
+  COVERAGE
+  --------
+                   This week  Last week          Change
+                   ─────────  ─────────  ──────────────
+  Trees monitored         35         33              +2
+  Checkouts            7,552      5,820   +1,732 (+30%)
+  Builds              18,030     16,848    +1,182 (+7%)
+  Tests            4,116,155  4,217,118  -100,963 (-2%)
+
+
+  BUILD REGRESSIONS
+  -----------------
+  A "regression" is defined as a reported problem affecting 0 or multiple builds.
+
+  Origin           Regressions        Affected  Affected builds by top issues
+                 (known + new)  Builds (total)         #1        #2        #3
+  ───────────────────────────────────────────────────────────────────────────
+  maestro     18 +  12 =    30             677        123        93        84
+  ───────────────────────────────────────────────────────────────────────────
+  Total       18 +  12 =    30             677
+
+
+  TOP REGRESSIONS PER ORIGIN
+  --------------------------
+  maestro:
+    #1 (123 occurrences) - shift count is negative [-Werror,-Wshift-count-negative] in drivers...
+      Dashboard: https://d.kernelci.org/issue/maestro:387e4029f9bd25161adf07834959ca20e200368d?iv=1
+    #2 (93 occurrences) - in expansion of macro ‘GENMASK’ in drivers/irqchip/irq-gic-v3-its.o...
+      Dashboard: https://d.kernelci.org/issue/maestro:58544cbfea1990a1c721b80698132b14fe1b74df?iv=1
+    #3 (84 occurrences) - Lexical error: Unexpected 'R9A06G032_RST_MIIC' in arch/arm/boot/dts...
+      Dashboard: https://d.kernelci.org/issue/maestro:642fc1580494a67b44f119f0d3792e740a1cccd8?iv=1
+  
+
+  TEST LABS ACTIVITY
+  ------------------
+  19 labs reported results this week (unchanged from last week).
+
+  Labs marked with an asterisk (*) are new.
+
+  Lab                    Covered builds   Boots       Tests    Change (tests)
+  ───────────────────────────────────────────────────────────────────────────
+  aspeed                             41      41           0                 0
+  broonie                         1,583       0       5,276        -224 (-4%)
+  lava-broonie                      463     732     160,206    -67,435 (-30%)
+  lava-cip                          696   2,176         276      +141 (+104%)
+  lava-clabbe                        34     224           0                 0
+  lava-collabora                  1,041   4,667     331,138     -23,427 (-7%)
+  lava-foundriesio                  183     183           0                 0
+  lava-kci-qualcomm                 139     629     524,307   +185,330 (+55%)
+  lava-kontron                      135     135           0                 0
+  lava-nxp *                         59      59           0                 0
+  lava-pengutronix                  396   1,026           0                 0
+  lava-renesas                       85   1,517           0                 0
+  linaro_pull_labs                    0       0           0                 0
+  maestro                         6,151       0   2,848,589       +6,304 (0%)
+  microsoft                          59     323      15,829      -1,270 (-7%)
+  opentest-ti                        95   2,471         863       -117 (-12%)
+  pull-labs-aws-ec2                  71      71          71        -10 (-12%)
+  pull-labs-demo                  1,266   2,252     213,023   -168,152 (-44%)
+  syzbot                             43       0          71        -22 (-24%)
+  riscv                               0       0           0   -31,744 (-100%)
+  ───────────────────────────────────────────────────────────────────────────
+  Total                          12,540  16,506   4,099,649    -100,626 (-2%)
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
