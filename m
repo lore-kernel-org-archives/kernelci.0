@@ -1,84 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428931;
-	b=OqKrfL7/yUneI+NQGQ4uV4Aio5ePVSb3nkNgaH8WnMkK/DmXSsfdVfnwfhqoLrwqH4cZ
-	 4tshFQkPzBS4NVJ/KWkcQoy6fsYAHdDW64ss3wB/gxASRr70ivjX1ht7vd+yokvmXWiM6
-	 XbSK8Ug60iUm/pedwIstjJBfDgiTE9Y+TvFt9wKJvD/fJbTZTXqPeNrAASl6kaUCXVw44
-	 e6MEDl5Oy1xu/w+MNt8bnUb1XkJrWyQqdEMNE+1KxZXUax4FyLDyGG9TRiOALVz9g7GHb
-	 NynvI4j2y8tI2RNGqnjVhwhruvBCHQtD4nyTZ+IcYzPFqZBYL5BpeGMxfnTpvpqXY5Q==
+	t=1796642860;
+	b=q84w9FpLk2IscpKDmZ4Gcf6/JMqVuXBNKAssHwU7a8j935XgqL2MtNZu4S8Cs1+SzSsB
+	 LzHW1al39SySvG5otdxOZaLVjNg9yoUT92I+xiF+LvXLoAaa+z9wPr4OWCw1yApH0SWPJ
+	 gEMGM7xim1HcaGlbO5ucGur2v9NicUvrj5ZpS4hfbbF/oc4tBsUahSGaidnGzkuO0CgIB
+	 oKtnQ983oC1rN+Drv0izi/Up2k3IDIsOfn5weyrtOQ2115P/R/dHfgqFxayv2rDKTxWTT
+	 2qv7tyg52LTc01qyS6czrYhsAzDAEJeQ7VL7I1JYNPgS5MKNHBkRHkmIqzZf+13lwBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Date:
-	 Message-ID;
-	bh=2+in2Ikf3HbImioDtc9I4pZNm/XLxPs5E0q17Rpz/8c=;
-	b=wxCuBawKcUkO41oF3dYydwsmZSlp1JdI6DPeR2oMqNxes7yqiuoVR5wJk6h+7WzBkpNJ
-	 60557bEy1lDeg9rajiZjRgMd/3vnawCg59IiyK+9hvYKIOBRNBAraWoNfvJ7iXC9VtDDj
-	 nnBRWko2n6+xsYvxbRmm1VSszqs5/22OsjxQx11Uoyi/fwO/6Ii4iV05PReB5vctzYXXl
-	 IQ2OR2jDGRLYKB6QHM0RWUi7aYlcpAL6sGBs8zZHPgmZXLf+mlartIASPFrgjm5X64Qw4
-	 HZmpQiNVZr1F+Yv9XpLzqfT0ETrTXi679832V0HREUCO4vEADLVuPpRwe3rByYESULw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=OF33MZD9m8XzLxk8eyJCWh1ikbad4AODRgju4zAQVg8=;
+	b=Yw275s8kxOSoR6o2NtzEPJoVnlseSzQLps9bzwZKyeeKKqQNg6FXHAnviDA3PzVHzbfI
+	 c8wy0bKlZgGRQZ1AV3TTE/K51mtqz1iZz39NaDseop9qcGbxaVNSzAd3d18RPo/zpAHih
+	 fSYUob/R2gIlQgGotOr4WfAkrcosx+xaV0g2bsyQ/hUrxLVVoT65SfM2zRgB+yGZOoYWK
+	 o6f5AjHqzelQvjeUKeJnFURa/0EFIOuj1O9yYVZiV/v4TU9lim6rScv6JpnltDtzT5Lyz
+	 5jIYg9LWJqGnOaAcHUqDNLme3MF/13apgjULQ6Y+FW/JQwFV2Kw/NpyiMIQj8N/Zqyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=MUbSlmtr;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Mmlai6gr;
+	arc=none smtp.remote-ip=194.59.206.189
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE88606A322
-	for <kernelci@lists.linux.dev>; Sat,  5 Dec 2026 00:02:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE88606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCEE606A31D;
+	Mon,  7 Dec 2026 11:27:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCEE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=MUbSlmtr
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2881379c88.1
-        for <kernelci@lists.linux.dev>; Fri, 04 Dec 2026 16:02:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796428930; x=1797033730; darn=lists.linux.dev;
-        h=message-id:date:cc:to:from:subject:content-transfer-encoding
-         :mime-version:content-type:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2+in2Ikf3HbImioDtc9I4pZNm/XLxPs5E0q17Rpz/8c=;
-        b=MUbSlmtrVZWWR0g0IUSgPIZ2Sz7PTH3EuVSSDRgTbQdEC+HkCu4aflrQRAKXE5BnU/
-         dzNAvd+x1plqe2lYUWRq/UGsAZOBQLV343PnWVP83qebio8bKWyViVZx+VZkptn0V+io
-         vbVJYA2tDVfwA6DnGMz3g6Tgj436FRk8naM4mERIy7Pqe7VVu/5GIjPIBO+cMb39CaF0
-         En4oKHXFyWCpeU5wYJgGrLE688aycLoeb25sXSbV/nrIBHNh45WrE9zzmco4vPTlbRkn
-         Tz/r2KbUbgNinry9ZmK/6JQd01tzFlmSgCZdw6vhymANwBd38UMn3JKcxB+es7ehhkGa
-         bMvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428930; x=1797033730;
-        h=message-id:date:cc:to:from:subject:content-transfer-encoding
-         :mime-version:content-type:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2+in2Ikf3HbImioDtc9I4pZNm/XLxPs5E0q17Rpz/8c=;
-        b=CQCiFX94YV64/6Ajx/8tEVN1D+/Q6vGGm5asPif8TmPUzJxNWw+w5RZ0WWUydPa5VY
-         WaVcg1frBYXOin5BIUa2gvxnTcSAWAXC2o4e3vUwdBz2cmXj8bMM2+CHPtmjOpQzidzA
-         WAdDUZVbigwaoa7NsHirb+VwzmMX1vo5l55DgWwZtOKGknm+1mdPqUAXb7/uIrGBnJd9
-         kX/0GLLgA6fBCkdIPxVK4zVoB8VzWSLzSOYHVrz6/NCl1KSGnWlWdPG0ecDkJvYkE116
-         E214UTj4KkpFPXCgQvuZzj2Tu4TaJUISGfl0E97DvroX2bJja2SfUQGOQFPrYIeNNm3y
-         1yBg==
-X-Gm-Message-State: AB4q+uFp9g9X9SpBf+0hcbsay6yPsafkti1mO27d//toiHscAtEJJKc3
-	WFinYtrRpSkKP1y/tnu3NNyp5/xzVbwRORx+tdsP1G1Rw5zDylx10d3y3XKdGxVzGxRSuvDyK9H
-	ChlEJ
-X-Gm-Gg: AZFdTZfmzjB+2Fla9vc/7miKNnEz/NsimHvzfbm8EnBONEmBRuDsbwkTN+YBUBI2wmZ
-	L95A4YQhZMoCdwdY6caLu/yC1HJ6TKDICDWF3TcxvQsntzZ2eU/TIEKdGRzUMHG5Lwmn/ZfiVwl
-	ysynmTkrr1p/PNnavmBf3wSMAQLSqx7KPclcvSw93cXldhlFA+bt7B+1Gx7/8xPgengh8QG99lC
-	X6M8q0CdnD/RSPD3IUVwSrnUdhxGAZAw1zKX+SFAGMYXNr69Ib0NvH1CRzLTHWs9QIxt7V1FUxS
-	UJu1Pt+aXJAZQELj++81z2YekDD/tAp7twimkXSDyNeNofqSbsfqGnYpnoH/EcTKWWEChL5Ky+1
-	b98OX+VwFxBwExLxowj6tLBhqrVqr+SgKjsStF3GZmVq6/BvJCuQ0cmL7kBcaMKHRDqd2Rbrmtk
-	0GkT24wTowfHKKw/uVTrxvhGElkXtDrWp5Br5t2a8Eg5zD02TpNQLJRAGxllbMmojmEHgdXl8LD
-	YJQTeklnSfSL/PiUNCI3IErBwcKx0zx6B2Va9VqbA/Iu7v23xGqO74nGYlf+ttl8hZgIy1mm8so
-	z2z+0INAfWyxLkWUODOVKw==
-X-Received: by 2002:a05:693c:8108:b0:386:a1ae:6762 with SMTP id 5a478bee46e88-38752204559mr3085834eec.36.1796428929571;
-        Fri, 04 Dec 2026 16:02:09 -0800 (PST)
-Received: from 52d83ede7c60 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm11887696eec.12.2026.12.04.16.02.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:02:08 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Mmlai6gr
+Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
+	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jjfw40Tx6z4bZC;
+	Mon,  7 Dec 2026 12:27:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796642852;
+	bh=NQlshnOhGwNWHGOO4j7pjG5eFfp3GFtp1HLWsDQFqFo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Mmlai6gr9T3+xwKAIsBGScrsv4e65XEvpGcikgZEen1wPDqX6eFr9FMkV+ti/366t
+	 tZScMWNcN80MWK67p9lDlS/NsarPXCFsi7NJ2GoJAmbXhvab3H2glW5hZ/hqiM6zGW
+	 Drv4dWH0fXBnc76KcsvBxzvfjC757tImzSPGp6mni+H8qNC1cjuEtVqWDo32Etfeag
+	 xTOLg/PI44vGZoTTfuBiqNC5HsIfcV7QtMMvMFL34bVY3K5iE4RdcIfBxwSEXWO+Ph
+	 j8Sqfsss5fghjF0HcitpMNMinUDmniNF46cVUKsr8kdPKHo8g/4+fAKHgWKpyevfAx
+	 sVKks/HqwjUJQ==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jjfvq2t2qz7xFy;
+	Mon,  7 Dec 2026 12:27:19 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jjfvp4Bfjz8vKp;
+	Mon,  7 Dec 2026 12:27:18 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3E1575FA0C;
+	Mon,  7 Dec 2026 12:27:10 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <308d8c8a-263b-4576-980b-f89cd9a9afe5@leemhuis.info>
+Date: Mon, 7 Dec 2026 12:26:53 +0100
 X-Mailing-List: kernelci@lists.linux.dev
 List-Id: <kernelci.lists.linux.dev>
 List-Post: <mailto:kernelci@lists.linux.dev>
@@ -88,86 +79,35 @@ List-Unsubscribe: <mailto:kernelci+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernelci+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: KernelCI Metrics Report - 2026-12-05 00:00 UTC
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci@lists.linux.dev
-Cc: kernelci-results@groups.io
-Date: Sat, 05 Dec 2026 00:02:08 -0000
-Message-ID: <179642892856.608877.16519521115808136037@52d83ede7c60>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] next/master: (build)variable 'data' is uninitialized
+ when used here [-Werror,-Wuninitia...
+To: kernelci@lists.linux.dev, kernelci-results@groups.io
+Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
+References: <179571594356.162775.14762570358001870919@kernelci.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <179571594356.162775.14762570358001870919@kernelci.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179664283050.1805792.13610973417066768500@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 3E1575FA0C
+X-NC-CID: kfEJ8O0cBRYlw2rKJGarOki0cg2jWzMXqG5CX+hbTUntZO64SBg=
 
-KernelCI Metrics Summary
-========================
-Period: 2026-11-28 00:00 UTC to 2026-12-04 23:59 UTC
+On 11/26/26 18:59, KernelCI bot wrote:
+> Cc from: regression/next.yaml
+> 
+> New build issue found on next/master:
+> 
+> ---
+> variable 'data' is uninitialized when used here [-Werror,-Wuninitialized] in drivers/gpu/drm/amd/amdgpu/imu_v13_0.o (drivers/gpu/drm/amd/amdgpu/imu_v13_0.c) [logspec:kbuild,kbuild.compiler.error]
+> ---
+#regzbot resolve: fixed squashed into the original patch
 
-  Trees monitored, Checkouts, Builds, and Tests are project-wide.
+For details, see
+https://lore.kernel.org/all/CADnq5_OR0EgTxhs=XjeeDhKbZ2FBHrzVv8sDRRPi4h=w=DOr=A@mail.gmail.com/
 
-  COVERAGE
-  --------
-                   This week  Last week          Change
-                   ─────────  ─────────  ──────────────
-  Trees monitored         35         33              +2
-  Checkouts            7,552      5,820   +1,732 (+30%)
-  Builds              18,030     16,848    +1,182 (+7%)
-  Tests            4,116,155  4,217,118  -100,963 (-2%)
+Ciao, Thorsten
 
-
-  BUILD REGRESSIONS
-  -----------------
-  A "regression" is defined as a reported problem affecting 0 or multiple builds.
-
-  Origin           Regressions        Affected  Affected builds by top issues
-                 (known + new)  Builds (total)         #1        #2        #3
-  ───────────────────────────────────────────────────────────────────────────
-  maestro     18 +  12 =    30             677        123        93        84
-  ───────────────────────────────────────────────────────────────────────────
-  Total       18 +  12 =    30             677
-
-
-  TOP REGRESSIONS PER ORIGIN
-  --------------------------
-  maestro:
-    #1 (123 occurrences) - shift count is negative [-Werror,-Wshift-count-negative] in drivers...
-      Dashboard: https://d.kernelci.org/issue/maestro:387e4029f9bd25161adf07834959ca20e200368d?iv=1
-    #2 (93 occurrences) - in expansion of macro ‘GENMASK’ in drivers/irqchip/irq-gic-v3-its.o...
-      Dashboard: https://d.kernelci.org/issue/maestro:58544cbfea1990a1c721b80698132b14fe1b74df?iv=1
-    #3 (84 occurrences) - Lexical error: Unexpected 'R9A06G032_RST_MIIC' in arch/arm/boot/dts...
-      Dashboard: https://d.kernelci.org/issue/maestro:642fc1580494a67b44f119f0d3792e740a1cccd8?iv=1
-  
-
-  TEST LABS ACTIVITY
-  ------------------
-  19 labs reported results this week (unchanged from last week).
-
-  Labs marked with an asterisk (*) are new.
-
-  Lab                    Covered builds   Boots       Tests    Change (tests)
-  ───────────────────────────────────────────────────────────────────────────
-  aspeed                             41      41           0                 0
-  broonie                         1,583       0       5,276        -224 (-4%)
-  lava-broonie                      463     732     160,206    -67,435 (-30%)
-  lava-cip                          696   2,176         276      +141 (+104%)
-  lava-clabbe                        34     224           0                 0
-  lava-collabora                  1,041   4,667     331,138     -23,427 (-7%)
-  lava-foundriesio                  183     183           0                 0
-  lava-kci-qualcomm                 139     629     524,307   +185,330 (+55%)
-  lava-kontron                      135     135           0                 0
-  lava-nxp *                         59      59           0                 0
-  lava-pengutronix                  396   1,026           0                 0
-  lava-renesas                       85   1,517           0                 0
-  linaro_pull_labs                    0       0           0                 0
-  maestro                         6,151       0   2,848,589       +6,304 (0%)
-  microsoft                          59     323      15,829      -1,270 (-7%)
-  opentest-ti                        95   2,471         863       -117 (-12%)
-  pull-labs-aws-ec2                  71      71          71        -10 (-12%)
-  pull-labs-demo                  1,266   2,252     213,023   -168,152 (-44%)
-  syzbot                             43       0          71        -22 (-24%)
-  riscv                               0       0           0   -31,744 (-100%)
-  ───────────────────────────────────────────────────────────────────────────
-  Total                          12,540  16,506   4,099,649    -100,626 (-2%)
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
