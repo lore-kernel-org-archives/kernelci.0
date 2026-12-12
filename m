@@ -1,99 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796851192;
-	b=p+yqzuKOhIyM7LGgmfaBIuDxVqYNPxIhCQOYndJ22xJdutkXa3PilCZTryziBD/U6m6k
-	 Q74mc73Pri9ToA8iwwGdNKTMKCJCzMKNkhgkjoG8YhdQWkaUjvLk5kkdyh3i2eTuDTirv
-	 9LggZ7W8isEDmXz/T4WG/N8GfRhVCUF7VkQki4uMOsf+CkdQFxqGstBdSgm2HkcXc1ZsA
-	 8IEow4vGQtyJGarOkqEwnSSkbe1jqX33qpGK8aXkljHrpR3y/JyIYJOk+8pZhBzLDSv/v
-	 sKJdlivyzLhnBMam9XwrgIARgeqpytakvk4+pfjONfn6cT9ajZp3NK9gq17kCqKMCVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851192;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797033769;
+	b=LptnBlJMbog84sE/X6GYBxyBVrNNVICrvAPTqydRv2pap2wIYz+RllqRb4cVybusvPrY
+	 piYS/FzGNuoe6Uy3u6125qVmys8BA0SgN/90qmeZdTpIZ4HDu2I/VGBOE6FdqZ6FjtuWd
+	 9vfog2Ee3hOWE8HZxx72upaDB18nQFVm4pUxiLglMSFUttr9W6rBe4AUC1/XKdhkLsj5F
+	 otmDL12rkAToOF57etRbMbznFoem8Joo4svdgtY3DICbWEcDB6BdT6Xwj70305K6ecxVl
+	 AwuLOWhGpoOSKgoQ8MEz/9E0bPJIIG1cgHbRyNwxJ4/RiREGNuqsEeDjtlwIy29F4lg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033769;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TTrsdJCnO6Fc2zC5tklucOJzMXUYjyYd2Mkx6c6wtTc=;
-	b=keSD7QOTKI0V33mgJ3Ouk6HNCB5aAAjANu5zCQfNDj5Vki2XdLzdL557+Pu9BwxlggIj
-	 ICCA3sFU+4OT4AVxNkg8zcXAp4H8RYkMydzao3t/oJJXCsrao8QVn+pQc83KQhYa9QtUA
-	 bRtmkZ8R7/0STkTS32u+7DTekD2umJvq7m+vUKd1/S4G0iogNTnMURmyI504HlvhFBg99
-	 zjt+ExJGM7QAg0Q10j7NiAMRBG8tNiy1KybN3Kp3sci9tdClDdR3Xi33OypCWY8Zo3Don
-	 v8tUfzh6ma10Yus2+ZTuBFMZ6W3OSmqAk1J7dk7lmJOkFaWmF6+YX+p4HMzx5DyN+Zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=profusion.mobi;
-	spf=pass smtp.mailfrom=profusion.mobi;
-	dkim=pass header.d=profusion-mobi.20260707.gappssmtp.com header.i=@profusion-mobi.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=o86nWsh4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Date:
+	 Message-ID;
+	bh=uf766vt7/GHW08gWMrjOFimNenPZ07vtDghkdbSaDjE=;
+	b=jgP+2Sq4Tqh01APEIPHb6phuIAjxZ3L7evKNpqk3Rwx/A64MEUitBj4mYGWm97dmweuI
+	 PsYLsiwTVLLqFkhboy8wwbPsAVogE3dYzVbEcW4tAF3IHOkd3qVeEkgWuG3az9rOGG48Y
+	 cdG2aDtHDLQYi3KQf4cXb7NcQ7K45eqWdnbePyYqE6tjnsw3m52SdIpW53hxt11jw0jU5
+	 70ULvkxCGn3GCDnEuhneck+7jSkfchP5ILy9KTijttlpl8TWo09mu2Ueud22Hwe+ZZg78
+	 cPSdNA9BvdiVOE5rabvPf0w8u0bWUb9oxE2gJp6bJbrQ2aZHPeddUglqA8fZ+lFEa5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Oq0Wnm1A;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A17F606A31A
-	for <kernelci@lists.linux.dev>; Wed,  9 Dec 2026 21:19:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A17F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=profusion.mobi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=profusion.mobi
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32313606A31A
+	for <kernelci@lists.linux.dev>; Sat, 12 Dec 2026 00:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32313606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=profusion-mobi.20260707.gappssmtp.com header.i=@profusion-mobi.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=o86nWsh4
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55725f83eeso176884566b.0
-        for <kernelci@lists.linux.dev>; Wed, 09 Dec 2026 13:19:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796851191; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hREAPFD+lCFzR7MF0D9NRO76CiCutfQ1wGFU2yltu/pWVNhgl6NxVceUQqunNh1vpn
-         dHIxjtJyRXCzI6jc1DcyD0Ppxjwo9XxELPxULVSFmD5rwYDdqEZN/gq6fkRycmQqZT6J
-         FHqJpfKxL6Uio1frDeAQ1jTv+PGkWfTjWZ6bavHzWPOXGcIf/AncpBFK3D2MNtUnVzjY
-         +J9LSwf4FzON90JUU/c6u1lOkxzHdlaeMf7Vsvy3F24af6QnMAkzOA8nv35WuLcZIFdE
-         tR4qh54mYrTmHqvcLHMvaVzacSHYaIBXhmCRKxkx6L+Uyj8ZcHqEmeUM1yhuiF+rc53n
-         3hMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=TTrsdJCnO6Fc2zC5tklucOJzMXUYjyYd2Mkx6c6wtTc=;
-        fh=rmq/YLFzDAglBwji5AmBmtb7cJxq3EZCkg46fu2xnLc=;
-        b=J2nd9v1UDBv7i4dVdm/m5v9X34kpvb5yxb69Ittbnf2fo7P9NkdlGht5Lnf6AwhVHK
-         jncmsM7x74c+sl8pf1Vk2YoIVA2zEtnfuu0plQ2JSckzAxYXUcKJuqZ5yIRFYLYoi7jS
-         scmiwaBScii4zHRfhts1OSMuSkQ2X06bRDuZMVQRefvBgFr9LDel9Qukv8GbO0gM+WiG
-         g0YieeIFNU30ziY1o1z3vATktGCdMsywPMCTzkoXxFhw4NBD677mh7wCRNxZl0xsnGlW
-         pnMFrij9/cUoVeSUNC472ooKkGFnJhrEHSYF5qrabjZoygUbZOESNWtbxCr1Wckpmbzl
-         bANw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Oq0Wnm1A
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-389b2887035so1582915eec.1
+        for <kernelci@lists.linux.dev>; Fri, 11 Dec 2026 16:02:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=profusion-mobi.20260707.gappssmtp.com; s=20260707; t=1796851191; x=1797455991; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TTrsdJCnO6Fc2zC5tklucOJzMXUYjyYd2Mkx6c6wtTc=;
-        b=o86nWsh41ndGYWSwI8QOwTTOSryNDPaegdywertN3imnGKlmK0wr63LGpuQmsPgzCC
-         70Hh18v71tXwxxygsqtJAYagO7h2ZjhtPhic4e1/XtOaf42JWIDe9KS/PlkgANQW2UDU
-         gxbXP9CUxwlM9V8iMwzSX/WKTJECBag9DQF6g12OWx+qj00LQCUK5ITWchBq2e0YLQTY
-         5cCXPnArM37KYV6jbun+wTHaU2TqsIjnDSsFrsWoEs4v/WvYsbBCoS9seu92GrjPsDLK
-         R3NCBWnHxeIWazqjjxCFBdCXACmJwX5v+/ui0WreuP2ui97DfUpaBG/vUFAs9a8g9AxC
-         VRzQ==
+        d=kernelci.org; s=google; t=1797033768; x=1797638568; darn=lists.linux.dev;
+        h=message-id:date:cc:to:from:subject:content-transfer-encoding
+         :mime-version:content-type:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uf766vt7/GHW08gWMrjOFimNenPZ07vtDghkdbSaDjE=;
+        b=Oq0Wnm1A5K+7oRsF73n0bR1Tbn+pzNcIVFt7audWl3beaU0nzGovmdqS45miKS2kCX
+         ytiDRx6bVucM7mg9lyY99yI1hyj63n32BOO4AKmJKq23MeIg22ddI6/lpfNRwRe0JvQC
+         bWeFzn1ULKdxIgL5W5snX6SeSxugT99Yjj8Hevk/bynPfWTubWvURwdhRLjXfTWnNw9m
+         +IvqJN8a3PSXMcBr6NJUo9ZCKftFNJ8shWgX8lX1cY+q9Rz62E2SIZpdAXrRtYnF847A
+         AlCDKUKJH0gRP/wZC7bSgQ/JBi+NxNrCK+ols0SNUajJC6Nzg9ziUgpWNSxu1wm1QErX
+         uBoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851191; x=1797455991;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TTrsdJCnO6Fc2zC5tklucOJzMXUYjyYd2Mkx6c6wtTc=;
-        b=eGgnEa1CfNHSeYzJrwF9tFUvQ1eqJKcD4iGG8JihUzRkjMpRT/RhLaJ1MlR2GfUlpq
-         zVtjl6uqO93L67TViTzDFn3htpq5ddR/wuhlJ7IG0K46VziMD8aNdnPr5ieyEsUy/Llm
-         sKEup2oWjOBwgc+7RndbC2DUNd9jItWcFnJz2ialSk1KRLlu/APg93feP1d9E2duHn2c
-         37VsCWGNW0S9VjXBWhu61/qZh8kopiQ/Bo40jkCcmncL6uUaEepxMV3mphZCkud6Kz+9
-         gDEzKaJjmkvr54YEtT+uM1JNhUPdt1tqTuLLh7aArdKs9b0urdESEnwUH4gxg0pyCi7p
-         6++g==
-X-Gm-Message-State: AB4q+uH2CujXVpuBKYZ2Mfp+aGNP+UkFCf+7EVXyT1iQGRqIRtebC/SD
-	z4HWpQKdiIhawWVBcJm9t7GUCkDD+p/UvcTB9MfSDl5zJV0Sb0Oy0lxn02YIpBQeT/SNnB4hKaU
-	A21H45j5LIyuAKvOcVbEwdzD0yrL+GmgwK8qdIfEvR10KC5KnBtWI
-X-Gm-Gg: AZFdTZfUBrdLoPN4vLfgGcQuVlZ1A+2Djz7+b16ExFKpYC7oZC1y5BMCLluZV8cjFdP
-	HWzd1AcgMwkfB7ELXAkAt40SQHWhJUcwSnvSNigfu2TUT6wpHjwSx4bP16uY10Be5am5k9KrlgP
-	QL3BBWBaw7plfjJrtY0Vsh8xCwhVgwX5Gw5BycIpVMY0pNKot9EDqoJV1DHlHcA1TrbmPji/Ark
-	o+BzujvH/gYdEMiprEi4hsYY/1L5dEIYMeCBwi0yD9vMEd6c9fEb4GAWiH3d/SozKD7BviZgQar
-	ig3eX+PL5+FuPevPaqpApUGjMDBdwEb6p8SHo5sWToee2Z2dTsJvpGGWfD+m+tLES6xX4/7vvqp
-	hWJoNdF4YO+47/xvpeej7mqZt3OS+bEbwD4zVu/94+nDPPQseqcJy4KuQ2/82zkKhbu58pBzieA
-	hPYjTM5u67SC9Yuh8=
-X-Received: by 2002:a17:906:c151:b0:c51:5f6:cf70 with SMTP id
- a640c23a62f3a-c5595992dddmr314218366b.1.1796851190798; Wed, 09 Dec 2026
- 13:19:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797033768; x=1797638568;
+        h=message-id:date:cc:to:from:subject:content-transfer-encoding
+         :mime-version:content-type:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uf766vt7/GHW08gWMrjOFimNenPZ07vtDghkdbSaDjE=;
+        b=gm4lzDh97oNd6s801KZIDtfie/jv5OgQ1oxaHQl7yFiaLlWz3i9yIf9yvO7TUe4LM5
+         CK/JWZaDtZ6r2++ZcygO77kx0TGBlSPzFLs9S8qGQGIVYJM3YibKTOBsmka7CuggsgGS
+         8vGIndluL1kh968mybKurxbzs/+XeQCD1BvYLhmN9DyXgHE/4KdFFBqC5lO0fEhlTAg8
+         8oOocmfSSp6oYBFHSOAT6KrgRqLv6yigwAPc+P8IlhxOgJ6Xj3P7EiN82Scd13IRwaaV
+         GMm/ta2QViULje20qWE1g4+WlcSVBi7b9mUwvwMhMu1CmHRaWvCv+gazobFztdZcp/NB
+         UuUw==
+X-Gm-Message-State: AB4q+uHg46B05mq/jpvhNZnK4lzJ1LEd8UqfB+sWz/iJcEx8F7T/gKvt
+	nAaQ07psl6O+14PQCmBg63J2GS6JF/nt8TjYZ4dNjbMm3oZIQquIt90Pnj4lNBTmpAwJbjdZnuv
+	tYJxh
+X-Gm-Gg: AZFdTZdUnyD2ZVUq0nGm7FjbwUkGilJ3nD4c5AfEbxMxAkSKwoui8V7auK3qH8Uybrr
+	prBqLKVepCOoAyXJV9GqH+uEeDtKbfCbPs5FPtQCsPp3l1TsmozS46lbTmRERjNYp1ncIoVFAWz
+	gMNpmkslei/OaoXBFvi4pxOhkX7PeCqmOQ/Up2sWOHggynpid3AHbypDqkvv2ppgBofZrHurrsh
+	QQEX5CgFe7jxJiGt3XhrlvXfrDEFHydu+Ww6X9yVyPhU8zTZ92VO3QGDYxXp9For7Z1VVu3YbQG
+	RB0CMn9RU5DfppjvMBfhmHDTDLgRpoAQ/xzdy6gD2LRdUAeMXoRycu6xehKhdKkPAgAqxZEqYBk
+	4xBcGT0pxoFTFM2JoqCXo2ejjZUKIpqk+MCyaiMBvSmAmfBR0+GHfmKSn5uudl/uj7bfJ2QFTEn
+	oNitrjLa4mibA2JQDzC2R1mykq45zTTb+aBM7lVRCAHVpylVmyRbJ1jctlXdr3WD9r/j6aaLSn+
+	WhqBSFddRYvA3mMYgMfP2TXlJ66TQdyoC10w9QKSbeLQ+vj535huoOT3PlCTVuejCvthUmFvp8D
+	ny47fW/8UH+pHATKe2bewg==
+X-Received: by 2002:a05:7300:7496:b0:36e:b05e:9a74 with SMTP id 5a478bee46e88-389e36638d0mr3740910eec.30.1797033767949;
+        Fri, 11 Dec 2026 16:02:47 -0800 (PST)
+Received: from 9d4d863af3b0 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm502324eec.28.2026.12.11.16.02.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 16:02:47 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: kernelci@lists.linux.dev
 List-Id: <kernelci.lists.linux.dev>
 List-Post: <mailto:kernelci@lists.linux.dev>
@@ -103,31 +88,91 @@ List-Unsubscribe: <mailto:kernelci+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernelci+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Felipe Bergamin <felipebergamin@profusion.mobi>
-Date: Wed, 9 Dec 2026 18:19:38 -0300
-X-Gm-Features: Aa3M54py99Auo33zLlePhoZJ1LYyvaFW8I4GWz_MFS-EJ1Jk9KNGH-5BTYjU26w
-Message-ID: <CACcoU0Ga0xtKQZsFm_Wac42t6W=vo6XOfg5fuTX6Ja5dmzD1cA@mail.gmail.com>
-Subject: KernelCI Dashboard release 20261209.0
+Content-Transfer-Encoding: 8bit
+Subject: KernelCI Metrics Report - 2026-12-12 00:00 UTC
+From: KernelCI bot <bot@kernelci.org>
 To: kernelci@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: kernelci-results@groups.io
+Date: Sat, 12 Dec 2026 00:02:46 -0000
+Message-ID: <179703376658.62463.14548322274542089524@9d4d863af3b0>
 
-Hi all,
+KernelCI Metrics Summary
+========================
+Period: 2026-12-05 00:00 UTC to 2026-12-11 23:59 UTC
 
-KernelCI Dashboard release `20261209.0` is available. Here=E2=80=99s what c=
-hanged.
+  Trees monitored, Checkouts, Builds, and Tests are project-wide.
 
-- Hardware Registry. The hardware list shows processor information and
-lets you filter by registry attributes. Hardware and test detail pages
-show board information when a matching registry entry exists.
-- Labs preview. The Labs list includes labs across all origins and
-combines counts when a lab reports through more than one origin.
-Select a lab to see build, boot, and test results by kernel tree. You
-can share a link that preserves the selected trees. The Lab Attention
-section is disabled in this release.
-- Navigation and touch. The hardware commit graph follows the commit
-you select, including older commits. Commit tooltips show the date on
-a separate line. On touchscreens, buttons beside supported table cells
-reveal hidden values and links.
+  COVERAGE
+  --------
+                   This week  Last week           Change
+                   ─────────  ─────────  ───────────────
+  Trees monitored         34         35               -1
+  Checkouts            5,184      7,537    -2,353 (-31%)
+  Builds              17,703     17,936       -233 (-1%)
+  Tests            4,553,883  4,114,734  +439,149 (+11%)
 
-Thanks to everyone who contributed to this release.
+
+  BUILD REGRESSIONS
+  -----------------
+  A "regression" is defined as a reported problem affecting 0 or multiple builds.
+
+  Origin           Regressions        Affected  Affected builds by top issues
+                 (known + new)  Builds (total)         #1        #2        #3
+  ───────────────────────────────────────────────────────────────────────────
+  maestro     27 +  15 =    42             720         99        74        60
+  microsoft    0 +   1 =     1               2          2
+  ───────────────────────────────────────────────────────────────────────────
+  Total       27 +  16 =    43             722
+
+
+  TOP REGRESSIONS PER ORIGIN
+  --------------------------
+  maestro:
+    #1 (99 occurrences) - shift count is negative [-Werror,-Wshift-count-negative] in drivers...
+      Dashboard: https://d.kernelci.org/issue/maestro:387e4029f9bd25161adf07834959ca20e200368d?iv=1
+    #2 (74 occurrences) - in expansion of macro ‘GENMASK’ in drivers/irqchip/irq-gic-v3-its.o...
+      Dashboard: https://d.kernelci.org/issue/maestro:58544cbfea1990a1c721b80698132b14fe1b74df?iv=1
+    #3 (60 occurrences) - Lexical error: Unexpected 'R9A06G032_RST_MIIC' in arch/arm/boot/dts...
+      Dashboard: https://d.kernelci.org/issue/maestro:642fc1580494a67b44f119f0d3792e740a1cccd8?iv=1
+  
+  microsoft:
+    #1 (2 occurrences) -  implicit declaration of function ‘ucsi_sync_control_common’ [-Werr...
+      Dashboard: https://d.kernelci.org/issue/microsoft:85a431bbe0ea988804162578e6ffb3f99f00614f?iv=1
+  
+
+  TEST LABS ACTIVITY
+  ------------------
+  20 labs reported results this week (1 more than last week).
+
+  Labs marked with an asterisk (*) are new.
+
+  Lab                    Covered builds   Boots       Tests    Change (tests)
+  ───────────────────────────────────────────────────────────────────────────
+  aspeed                             44      44           0                 0
+  broonie                         1,458       0       6,509     +1,235 (+23%)
+  lava-baylibre *                    30     128           0                 0
+  lava-broonie                      638   1,242     234,514    +74,308 (+46%)
+  lava-cip                          752   2,354           0      -276 (-100%)
+  lava-clabbe                        27     140           0                 0
+  lava-collabora                  1,189   5,266     405,849    +75,380 (+23%)
+  lava-foundriesio                  214     214           0                 0
+  lava-kci-qualcomm                 184     852     694,331   +170,768 (+33%)
+  lava-kontron                      172     172           0                 0
+  lava-nxp                          191     191           0                 0
+  lava-pengutronix                  459   1,203           0                 0
+  lava-renesas                      118   1,931           0                 0
+  linaro_pull_labs                    0       0           0                 0
+  maestro                         7,356       0   3,105,350    +256,761 (+9%)
+  microsoft                          91     503      23,044     +7,215 (+46%)
+  opentest-ti                       119   3,071       1,217       +354 (+41%)
+  pull-labs-aws-ec2                 101     101         101        +30 (+42%)
+  pull-labs-demo                  1,438   2,509      62,968   -150,051 (-70%)
+  syzbot                             54       0          79         +8 (+11%)
+  ───────────────────────────────────────────────────────────────────────────
+  Total                          14,635  19,921   4,533,962   +435,732 (+11%)
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
